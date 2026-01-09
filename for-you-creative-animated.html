@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #fbd3e9, #c6d7ff);
+  color: #4a2c3a;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heart-bg {
+  position: absolute;
+  bottom: -60px;
+  animation: floatHeart linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes floatHeart {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  15% { opacity: 0.6; }
+  100% { transform: translateY(-120vh) translateX(80px) scale(1.6); opacity: 0; }
+}
+
+.section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(12px);
+  border-radius: 30px;
+  padding: 60px 30px;
+  max-width: 700px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  animation: cardEnter 1.5s ease;
+}
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.hidden { display: none; }
+
+h1 {
+  font-size: 2.7em;
+  margin-bottom: 25px;
+}
+
+#apologyText span {
+  display: block;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: textReveal 1s forwards;
+}
+
+@keyframes textReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+  font-size: 3.5em;
+  margin-top: 40px;
+  animation: heartBloom 1.6s infinite;
+}
+
+@keyframes heartBloom {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+.button {
+  margin-top: 35px;
+  padding: 15px 40px;
+  background: linear-gradient(45deg,#ff5fa2,#ff8ecf);
+  color: white;
+  border-radius: 40px;
+  font-size: 1.1em;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 10px 25px rgba(255,95,162,0.5);
+}
+
+.nameday p {
+  text-shadow: 0 0 12px rgba(255,255,255,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="section" id="apology">
+  <div class="card">
+    <h1>I’m Sorry 💔</h1>
+    <p id="apologyText"></p>
+    <div id="heartSection" class="hidden">
+      <div class="heart">💗</div>
+      <button class="button" onclick="showNameDay()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<div class="section hidden" id="nameday">
+  <div class="card nameday">
+    <h1>Happy Name Day ❤️</h1>
+    <p>
+      Your name is not just a word to me.<br>
+      It’s my comfort, my peace, my favorite sound.<br><br>
+      No matter how far we are,<br>
+      I promise I’ll never stop choosing you,<br>
+      never stop loving you.<br><br>
+      Today, I celebrate you —<br>
+      and the beautiful name that owns my heart.<br>
+      but to me u will always be smiling instead of stefani petkovska.<br>
+      I love you smiing my love Stefani Petkovska, my best friend stefi and my wife Stefani Petkovska Pradhan 
+    </p>
+    <div class="heart">💖</div>
+  </div>
+</div>
+
+<script>
+const apologyMessage = [
+  "I know I hurt you, and I know I made you feel forgotten.",
+  "That was never my intention, and I’m truly sorry.",
+  "Forgetting the day never meant forgetting you.",
+  "I didnt forget baby i wanted to do aomething and i missed,",
+  "You are always in my heart — every single moment."
+];
+
+const apologyText = document.getElementById("apologyText");
+
+apologyMessage.forEach((line, i) => {
+  setTimeout(() => {
+    const span = document.createElement("span");
+    span.innerHTML = line;
+    apologyText.appendChild(span);
+  }, i * 1400);
+});
+
+setTimeout(() => {
+  document.getElementById("heartSection").classList.remove("hidden");
+}, apologyMessage.length * 1400 + 800);
+
+function showNameDay() {
+  document.getElementById("apology").classList.add("hidden");
+  document.getElementById("nameday").classList.remove("hidden");
+}
+
+const hearts = ["💖","💗","💘","💕","💞"];
+const container = document.getElementById("hearts");
+
+function createHeart() {
+  const h = document.createElement("div");
+  h.className = "heart-bg";
+  h.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+  h.style.left = Math.random()*100+"vw";
+  h.style.fontSize = 14+Math.random()*26+"px";
+  h.style.animationDuration = 8+Math.random()*6+"s";
+  container.appendChild(h);
+  setTimeout(()=>h.remove(),15000);
+}
+
+setInterval(createHeart, 450);
+</script>
+
+</body>
+</html>
